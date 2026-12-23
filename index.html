@@ -3,23 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy birthday, Athalla</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<title>Happy Birthday, Athalla!</title>
 <style>
 :root{color-scheme:light;--bg:#2f4a6d;--paper:#fbfcff;--ink:#1e2a3d;--rule:#d5def0;--pen:#a3355a}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1826;--paper:#1a2537;--ink:#e6ecf7;--rule:#31425f;--pen:#f09ab7}}
-body{margin:0;padding:6vw 16px;background:var(--bg);color:var(--ink);font:1.05rem/1.8 Literata,Georgia,serif}
+body{margin:0;padding:6vw 16px;background:var(--bg);color:var(--ink);font:1.05rem/1.8 "Times New Roman",Times,serif}
 main{max-width:36rem;margin:auto;background:var(--paper);padding:clamp(24px,7vw,56px);border-radius:4px}
-h1,.sign{font-family:Caveat,cursive;color:var(--pen);line-height:1.1}
+h1,.sign{font-family:"Times New Roman",Times,serif;color:var(--pen);line-height:1.1}
 h1{font-size:clamp(2.6rem,11vw,4rem);margin:0 0 24px}
 details{border-top:1px solid var(--rule);padding:8px 0}
 summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--pen)}
 .sign{font-size:2.2rem;text-align:right;margin:0}
+#cover{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff;text-align:center;transition:opacity .6s .9s,visibility 0s 1.5s}
+#env{position:relative;width:min(80vw,320px);aspect-ratio:8/5;border:0;padding:0;background:#e9dcc3;cursor:pointer;perspective:700px;font:inherit;color:#3a2a20;animation:wiggle 3s infinite}
+#env span{position:absolute}
+.flap{inset:0 0 auto;height:60%;background:#d9c7a3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
+.seal{left:calc(50% - 30px);top:calc(60% - 34px);width:60px;height:60px;border-radius:50%;background:#a3355a;color:#fff;line-height:60px;font-size:30px;z-index:3;transition:transform .4s,opacity .4s}
+.to{left:0;right:0;bottom:10%;font-style:italic;font-size:1.2rem}
+.open #env{animation:none}.open .flap{transform:rotateX(180deg)}.open .seal{transform:scale(2);opacity:0}
+#cover.open{opacity:0;visibility:hidden}
+.heart{position:fixed;top:-2em;z-index:6;pointer-events:none;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){#env{animation:none}.heart{display:none}}
 </style>
 </head>
 <body>
+<div id="cover">
+<p>Psst… you’ve got mail!<br>One birthday letter, sealed with lots of prayers.</p>
+<button id="env" aria-label="Open the letter"><span class="flap"></span><span class="seal">♥</span><span class="to">To: Athalla</span></button>
+<p><strong>Open this letter, please!</strong><br><small>(Tap the envelope. Tissues are optional.)</small></p>
+</div>
 <main>
-<h1>Happy birthday, Athalla</h1>
+<h1>Happy Birthday, Athalla!</h1>
+<div id="song"></div>
+<script>
+// Tempel link lagu Spotify di antara tanda kutip:
+const SONG = "https://open.spotify.com/track/2rGGLCSkv9ISfH64KSYFBj";
+const m = SONG.match(/track\/([A-Za-z0-9]+)/);
+document.getElementById("song").innerHTML = m
+ ? '<p>A song for you:</p><iframe title="Spotify" src="https://open.spotify.com/embed/track/'+m[1]+'" width="100%" height="152" style="border:0;border-radius:12px" allow="autoplay; encrypted-media" loading="lazy"></iframe>'
+ : '';
+</script>
 <p>Dear Athalla,<br>I hope this letter finds you well.</p>
 <p>Let me write you this (kinda) long letter. Tap each chapter to open it.</p>
 
@@ -32,18 +57,22 @@ summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--pen)}
 <details><summary>Chapter 3: Different cities, closer hearts</summary>
 <p>Long story short, we went to university in different cities and could only meet during semester breaks. Somehow, we grew even closer. Distance never really stood a chance. And now we’ve made it through our hard times at university and earned our Bachelor of Engineering degrees, which was anything but easy. (I hope you thank yourself first for getting through all of it.) I’m so proud of you, and I can’t wait to see where life takes you next.</p></details>
 
-<p>Happy birthday, Athalla. I always pray that Allah protects you and your family, eases all your affairs, keeps you safe from every illness, and grants you sustenance that comes easily and is full of blessings.</p>
-<p>May this new age bring you closer to every dream we once whispered about. Thank you for being you, and for being my friend.</p>
-<div id="song"></div>
-<script>
-// Tempel link lagu Spotify di antara tanda kutip:
-const SONG = "https://open.spotify.com/track/2rGGLCSkv9ISfH64KSYFBj?si=c6eec599f28f4791";
-const m = SONG.match(/track\/([A-Za-z0-9]+)/);
-document.getElementById("song").innerHTML = m
- ? '<p>A song for you:</p><iframe title="Spotify" src="https://open.spotify.com/embed/track/'+m[1]+'" width="100%" height="152" style="border:0;border-radius:12px" allow="autoplay; encrypted-media" loading="lazy"></iframe>'
- : '';
-</script>
+<p>Happy birthday, Athalla! Today I’m celebrating you: your kindness, your strength, and everything you’ve grown through. May this year bring you good health, a peaceful heart, and many reasons to smile.</p>
+<p>I always pray that Allah protects you and your family, eases all your affairs, keeps you safe from every illness, and grants you sustenance that comes easily and is full of blessings.</p>
+<p>May this new age bring you closer to every dream we once whispered about. I pray that you find a job that Allah is pleased with, one that is full of blessings and in line with both your wishes and His will.</p>
+<p>Let’s keep praying for each other. I pray that Allah soon grants our wish to travel the world and see His beautiful creations, and to perform umrah together with Nadhira. Aamiin.</p>
+<p>Thank you for being you, and for being my friend.</p>
 <p class="sign">With love,<br>Ranti</p>
 </main>
+<script>
+document.getElementById("env").onclick=()=>{
+ document.getElementById("cover").classList.add("open");
+ document.body.style.overflow="";
+ for(let i=0;i<30;i++){const h=document.createElement("span");h.className="heart";h.textContent=["♥","✿","★","🎂"][i%4];
+ h.style.cssText="left:"+Math.random()*95+"vw;color:#f09ab7;animation-delay:"+Math.random()*1.5+"s";
+ document.body.append(h);setTimeout(()=>h.remove(),6000);}
+};
+document.body.style.overflow="hidden";
+</script>
 </body>
 </html>
